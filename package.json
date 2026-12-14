@@ -1,0 +1,46 @@
+{
+  "name": "dsh-superagent-router",
+  "version": "0.56.0",
+  "description": "Multi-agent orchestration for DeepSeek Harness: one persistent foreman per workspace plus reusable role workers, with async dispatch, DAG dependencies, CPU/peak-hour governance and optional chat-channel relay.",
+  "type": "module",
+  "license": "MIT",
+  "author": "nickname-debug",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nickname-debug/dsh-superagent-router.git"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "multi-agent",
+    "orchestration",
+    "router",
+    "worker"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.1"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "lib",
+    "scripts"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "*"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

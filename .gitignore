@@ -1,0 +1,6 @@
+node_modules/
+.dsh-superagent/
+last-mount-error.txt
+*.log
+__pycache__/
+*.pyc

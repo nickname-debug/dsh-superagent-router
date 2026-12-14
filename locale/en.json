@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Super-agent Router",
+    "description": "An organisation layer for multi-workspace projects: the chat session is the Router, each workspace gets a persistent foreman, and reusable role workers execute. Long tasks run asynchronously and report back a short result."
+  }
+}

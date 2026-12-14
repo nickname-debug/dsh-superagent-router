@@ -1,0 +1,84 @@
+# dsh-superagent-router — bundle patch.
+#
+# Inserts one Host plugin row. Every key below is optional; the names in
+# `config` are the defaults this repository ships with, tuned for a single
+# developer running several projects on one machine.
+#
+# Surfaces registered by the plugin:
+#   tools  task_delegate / task_continue / task_status / task_stop /
+#          task_progress / task_recall / answer_question / preset_status /
+#          foreman_call / foreman_consult / foreman_assign /
+#          worker_assign / worker_list / session_list / session_archive /
+#          context_usage / account_balance / attachment_read / send_file /
+#          wechat_push
+#   cmds   /task  /foreman
+#   prompt channel-scoped rules that keep the Router from doing long work itself
+- insert:
+    - id: superagent-router
+      name: 'dsh-superagent-router'
+      config:
+        # Where the plugin keeps its own state (task ledger, foreman map,
+        # handoff digests). Defaults to <cwd>/.dsh-superagent.
+        # stateDir: '.dsh-superagent'
+        reportChars: 600
+        taskTimeoutMs: 1800000
+
+        # Presets mounted for each kind of session. Point these at your own
+        # agent presets; `standard` is the built-in fallback.
+        workerPreset: standard
+        foremanPreset: standard
+        foremanChatPreset: standard
+        roleWorkerPreset: standard
+
+        # Permissions. Planning roles stay read-only; executors need to build.
+        routerPermission: read-only
+        foremanPermission: read-only
+        workerPermission: danger-full-access
+        roleWorkerPermission: danger-full-access
+
+        # Fan-out guards.
+        maxRoleWorkers: 6
+        maxConcurrentTasks: 2
+        dedupeWindowMs: 600000
+        maxQueuedTasks: 32
+
+        # Worker session lifecycle: keep the ledger small automatically.
+        autoArchiveWorkers: true
+        workerRetentionHours: 0
+        keepRecentWorkers: 10
+
+        # CPU governor: stop dispatching above 65%, resume below 45%.
+        cpuGuard: true
+        cpuHighPercent: 65
+        cpuResumePercent: 45
+
+        # Peak-hour queue: expensive worker tasks wait out the peak window.
+        peakGuard: true
+        peakWindows: ['09:00-12:00', '14:00-18:00']
+        peakDays: [1, 2, 3, 4, 5]
+        peakHolidays: []
+        peakMaxDelayHours: 4
+        depSummaryChars: 800
+
+        # Router safeguards derived from a 4946-case routing benchmark:
+        # never delegate small talk; ask the user when two workspaces are named.
+        chatGuard: true
+        multiWorkspaceAsk: true
+        prompt: true
+
+        # Scope the foreman/worker system to these roots. Empty = every
+        # registered workspace may host a foreman.
+        managedWorkspaces: []
+        # Deterministic keyword -> workspace routing, checked before the
+        # Router model decides. Example:
+        # workspaceHints:
+        #   api: 'D:\code\api'
+        #   docs: 'D:\code\docs'
+        workspaceHints: {}
+
+        # Optional: inbound document reading (local Python, no service).
+        # pythonPath: python
+        # extractorScript: <pkg>/scripts/extract-document.py
+        # rendererScript:  <pkg>/scripts/pdf-to-png.py
+        renderMaxPages: 10
+        renderDpi: 120

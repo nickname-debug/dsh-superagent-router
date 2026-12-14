@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Super-agent Router",
+    "description": "给多工作区项目加一层组织架构：通道会话当 Router，每个工作区一个常驻工头，执行由可复用的角色 worker 完成；长任务异步跑，完成后回报一段简短结论。"
+  }
+}
